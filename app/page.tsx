@@ -1,103 +1,109 @@
-import Image from "next/image";
+'use client';
+
+import { useState } from 'react';
+import dynamic from 'next/dynamic';
+import SearchBarV2 from '@/components/SearchBarV2';
+import RouteCards from '@/components/RouteCards';
+import { Location, RouteResponse } from '@/types';
+
+// Dynamically import Map component to avoid SSR issues
+const MapComponent = dynamic(() => import('@/components/MapComponent'), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-full flex items-center justify-center bg-gray-100">
+      <p>지도를 로딩중입니다...</p>
+    </div>
+  ),
+});
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [startLocation, setStartLocation] = useState<Location | null>(null);
+  const [endLocation, setEndLocation] = useState<Location | null>(null);
+  const [routes, setRoutes] = useState<RouteResponse | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [selectedRoute, setSelectedRoute] = useState<'standard' | 'clear_air' | 'green' | null>(null);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  const handleSearch = async () => {
+    if (!startLocation || !endLocation) {
+      alert('출발지와 목적지를 모두 선택해주세요.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      // Use V2 API with real Naver Maps integration
+      const response = await fetch('/api/routes-v2', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          start: startLocation,
+          end: endLocation,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('경로 검색에 실패했습니다.');
+      }
+
+      const data: RouteResponse = await response.json();
+      setRoutes(data);
+      // Auto-select 'clear_air' route to show AI summary immediately
+      setSelectedRoute('clear_air');
+    } catch (error) {
+      console.error('Error fetching routes:', error);
+      alert('경로 검색 중 오류가 발생했습니다.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <main className="flex min-h-screen flex-col">
+      {/* Header */}
+      <header className="bg-green-600 text-white p-4 shadow-lg">
+        <div className="container mx-auto">
+          <h1 className="text-2xl font-bold">Green Path</h1>
+          <p className="text-sm mt-1">AI 기반 도시 생태 경로 플래너</p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+      </header>
+
+      {/* Main Content */}
+      <div className="flex-1 relative">
+        {/* Search Bar */}
+        <div className="absolute top-4 left-4 right-4 z-10 max-w-md">
+          <SearchBarV2
+            startLocation={startLocation}
+            endLocation={endLocation}
+            onStartLocationChange={setStartLocation}
+            onEndLocationChange={setEndLocation}
+            onSearch={handleSearch}
+            loading={loading}
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
+        </div>
+
+        {/* Map */}
+        <div className="w-full h-full">
+          <MapComponent
+            startLocation={startLocation}
+            endLocation={endLocation}
+            routes={routes}
+            selectedRoute={selectedRoute}
           />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        </div>
+
+        {/* Route Cards */}
+        {routes && (
+          <div className="absolute bottom-4 left-4 right-4 z-10">
+            <RouteCards
+              routes={routes}
+              selectedRoute={selectedRoute}
+              onSelectRoute={setSelectedRoute}
+            />
+          </div>
+        )}
+      </div>
+    </main>
   );
 }
