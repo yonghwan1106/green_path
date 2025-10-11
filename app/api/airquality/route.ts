@@ -106,11 +106,3 @@ export async function GET(request: NextRequest) {
     });
   }
 }
-
-// Determine PM2.5 grade according to Korean air quality standards
-function getPM25Grade(pm25: number): string {
-  if (pm25 <= 15) return 'good';
-  if (pm25 <= 35) return 'moderate';
-  if (pm25 <= 75) return 'unhealthy';
-  return 'very_unhealthy';
-}
