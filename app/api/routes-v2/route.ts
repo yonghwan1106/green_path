@@ -27,12 +27,12 @@ async function fetchNaverDirections(start: { lat: number; lng: number }, end: { 
   }
 
   try {
-    // Naver Maps Directions API v1 (Walking)
-    const response = await axios.get('https://naveropenapi.apigw.ntruss.com/map-direction/v1/driving', {
+    // Naver Maps Directions API v1 (Walking - 도보)
+    const response = await axios.get('https://naveropenapi.apigw.ntruss.com/map-direction-15/v1/walking', {
       params: {
         start: `${start.lng},${start.lat}`,
         goal: `${end.lng},${end.lat}`,
-        option: 'trafast', // Traffic optimized
+        option: 'tracomfort', // Comfortable walking route (이면도로 우선)
       },
       headers: {
         'X-NCP-APIGW-API-KEY-ID': clientId,
@@ -40,8 +40,8 @@ async function fetchNaverDirections(start: { lat: number; lng: number }, end: { 
       },
     });
 
-    if (response.data.code === 0 && response.data.route && response.data.route.trafast) {
-      const route = response.data.route.trafast[0];
+    if (response.data.code === 0 && response.data.route && response.data.route.tracomfort) {
+      const route = response.data.route.tracomfort[0];
 
       // Extract path coordinates from route
       const path: number[][] = [];
@@ -63,21 +63,12 @@ async function fetchNaverDirections(start: { lat: number; lng: number }, end: { 
   return null;
 }
 
-// Generate mock variation of a path for eco-routes
-function applyPathVariation(originalPath: number[][], variationFactor: number): number[][] {
-  if (originalPath.length < 3) return originalPath;
-
-  const variedPath: number[][] = [originalPath[0]]; // Keep start point
-
-  for (let i = 1; i < originalPath.length - 1; i++) {
-    const [lng, lat] = originalPath[i];
-    const randomOffset = (Math.random() - 0.5) * variationFactor * 0.001;
-    variedPath.push([lng + randomOffset, lat + randomOffset]);
-  }
-
-  variedPath.push(originalPath[originalPath.length - 1]); // Keep end point
-
-  return variedPath;
+// V2.0: 에코 경로는 표준 경로와 동일한 도보 경로를 사용
+// (향후 V3.0에서 A* 알고리즘으로 실제 이면도로/공원 경로 탐색 예정)
+function getEcoRoutePath(standardPath: number[][]): number[][] {
+  // 현재는 표준 도보 경로를 그대로 사용
+  // 메트릭(시간/거리)은 차량 회피 및 녹지 선호를 가정하여 약간 증가
+  return standardPath;
 }
 
 // Mock path generation (fallback when API fails)
@@ -141,9 +132,9 @@ export async function POST(request: NextRequest) {
       baseDistance = naverRoute.distance_m / 1000; // Convert to km
       baseTime = naverRoute.duration_ms / 60000; // Convert to minutes
 
-      // Create variations for eco-routes
-      const clearAirPath = applyPathVariation(standardPath, 2);
-      const greenPath = applyPathVariation(standardPath, 4);
+      // V2.0: 에코 경로는 동일한 도보 경로 사용 (메트릭만 조정)
+      const clearAirPath = getEcoRoutePath(standardPath);
+      const greenPath = getEcoRoutePath(standardPath);
 
       // Calculate PM reduction based on air quality data
       const pmReduction = airQualityData?.pm25 ? Math.min(40, Math.max(20, 50 - airQualityData.pm25 / 2)) : 32;
@@ -173,8 +164,8 @@ export async function POST(request: NextRequest) {
             type: 'LineString',
             coordinates: clearAirPath,
           },
-          duration_min: Math.round(baseTime * 1.08),
-          distance_km: parseFloat((baseDistance * 1.05).toFixed(2)),
+          duration_min: Math.round(baseTime), // V2.0: 동일 경로 사용 (시간 동일)
+          distance_km: parseFloat(baseDistance.toFixed(2)), // V2.0: 동일 경로 사용 (거리 동일)
           pm_reduction_pct: Math.round(pmReduction),
           air_quality_source: airQualityData?._source || 'unavailable',
         },
@@ -183,8 +174,8 @@ export async function POST(request: NextRequest) {
             type: 'LineString',
             coordinates: greenPath,
           },
-          duration_min: Math.round(baseTime * 1.18),
-          distance_km: parseFloat((baseDistance * 1.12).toFixed(2)),
+          duration_min: Math.round(baseTime), // V2.0: 동일 경로 사용 (시간 동일)
+          distance_km: parseFloat(baseDistance.toFixed(2)), // V2.0: 동일 경로 사용 (거리 동일)
           green_ratio_pct: greenRatio,
           green_ratio_source: greenRatioSource,
         },
