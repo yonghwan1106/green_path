@@ -42,13 +42,13 @@ export default function AboutPage() {
           </h2>
           <div className="space-y-4 text-gray-700 leading-relaxed">
             <p>
-              현재 보편적으로 사용되는 지도 및 내비게이션 서비스는 <strong className="text-red-600">'최단 시간' 또는 '최단 거리'</strong>만을 기준으로 경로를 추천합니다.
+              현재 보편적으로 사용되는 지도 및 내비게이션 서비스는 <strong className="text-red-600">&apos;최단 시간&apos; 또는 &apos;최단 거리&apos;</strong>만을 기준으로 경로를 추천합니다.
             </p>
             <p>
               이로 인해 사용자는 자신도 모르는 사이에 <strong className="text-orange-600">미세먼지 농도가 높은 대로변</strong>이나 <strong className="text-gray-600">녹지가 전혀 없는 삭막한 길</strong>로 안내받으며 건강을 위협받고 있습니다.
             </p>
             <p className="text-green-700 font-semibold">
-              Green Path는 기존의 효율성 중심 내비게이션 패러다임을 '건강과 웰빙' 중심으로 전환합니다.
+              Green Path는 기존의 효율성 중심 내비게이션 패러다임을 &apos;건강과 웰빙&apos; 중심으로 전환합니다.
             </p>
           </div>
         </section>
