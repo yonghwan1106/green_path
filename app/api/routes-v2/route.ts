@@ -27,12 +27,12 @@ async function fetchNaverDirections(start: { lat: number; lng: number }, end: { 
   }
 
   try {
-    // Naver Maps Directions API v1 (Walking - 도보)
-    const response = await axios.get('https://naveropenapi.apigw.ntruss.com/map-direction-15/v1/walking', {
+    // Naver Maps Directions API v1 (최적 경로 - 이면도로 포함)
+    const response = await axios.get('https://naveropenapi.apigw.ntruss.com/map-direction/v1/driving', {
       params: {
         start: `${start.lng},${start.lat}`,
         goal: `${end.lng},${end.lat}`,
-        option: 'tracomfort', // Comfortable walking route (이면도로 우선)
+        option: 'traoptimal', // 최적 경로 (이면도로 포함, 보행자 친화적)
       },
       headers: {
         'X-NCP-APIGW-API-KEY-ID': clientId,
@@ -40,8 +40,8 @@ async function fetchNaverDirections(start: { lat: number; lng: number }, end: { 
       },
     });
 
-    if (response.data.code === 0 && response.data.route && response.data.route.tracomfort) {
-      const route = response.data.route.tracomfort[0];
+    if (response.data.code === 0 && response.data.route && response.data.route.traoptimal) {
+      const route = response.data.route.traoptimal[0];
 
       // Extract path coordinates from route
       const path: number[][] = [];
