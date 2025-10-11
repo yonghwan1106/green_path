@@ -63,9 +63,17 @@ export default function Home() {
     <main className="flex min-h-screen flex-col">
       {/* Header */}
       <header className="bg-green-600 text-white p-4 shadow-lg">
-        <div className="container mx-auto">
-          <h1 className="text-2xl font-bold">Green Path</h1>
-          <p className="text-sm mt-1">AI 기반 도시 생태 경로 플래너</p>
+        <div className="container mx-auto flex justify-between items-center">
+          <div>
+            <h1 className="text-2xl font-bold">Green Path</h1>
+            <p className="text-sm mt-1">AI 기반 도시 생태 경로 플래너</p>
+          </div>
+          <a
+            href="/about"
+            className="px-4 py-2 bg-white text-green-600 rounded-lg hover:bg-green-50 transition-colors font-semibold"
+          >
+            프로젝트 소개
+          </a>
         </div>
       </header>
 
