@@ -160,10 +160,10 @@ ANTHROPIC_API_KEY=<your_key>
   - Supports Korean addresses and landmarks
 
 - ✅ **Real-time Air Quality Data** (`/api/airquality`)
-  - Integrates with AirKorea API (with local data fallback)
-  - Local Excel data integration via `lib/airquality-local.ts`
+  - **2025년 4월 실제 AirKorea 데이터 사용** (40개 서울 측정소)
+  - Local data: `lib/seoul-airquality-2025-04.json`
   - Calculates PM reduction percentage based on actual PM2.5 levels
-  - Three-tier fallback: API → Local data → Mock defaults
+  - Three-tier fallback: AirKorea API → Local 2025 data → Mock defaults
 
 - ✅ **Supabase PostGIS Integration** (NEW)
   - Real park/green space data from `parks_seoul` table
@@ -268,14 +268,14 @@ See `docs/` folder for detailed specifications:
 - Eco-routes use geometric path variation, not true A* pathfinding
 - Air quality is point-based (nearest station), not spatially interpolated along route
 - Park coverage currently limited to 4 parks in Gangnam area (Seoul)
-- Naver Directions API requires paid subscription (falls back to mock routes)
+- ✅ **Naver Maps API**: Paid subscription active (유료 구독 완료)
+- ✅ **AirKorea Data**: Using real 2025 data from 40 Seoul stations
 - No user authentication or saved routes yet
 
 ### Future Enhancements (V3.0)
 - Implement true A* algorithm with multi-weighted cost function
 - Expand park database to cover all of Seoul (currently 4 parks in Gangnam)
 - Add spatial interpolation for air quality along entire route
-- Upgrade to paid Naver Directions API plan for real route calculations
 - User accounts with route history
 - Turn-by-turn navigation
 - Offline map caching

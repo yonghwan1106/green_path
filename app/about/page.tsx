@@ -130,6 +130,125 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* Implementation Status Section */}
+        <section className="bg-white rounded-2xl shadow-lg p-8 mb-8">
+          <h2 className="text-3xl font-bold text-gray-800 mb-6">
+            구현 현황
+          </h2>
+
+          {/* V2.0 - Current Implementation */}
+          <div className="mb-8">
+            <div className="flex items-center mb-4">
+              <span className="px-3 py-1 bg-green-100 text-green-700 font-semibold rounded-full text-sm mr-3">
+                V2.0 현재 구현됨
+              </span>
+              <h3 className="text-2xl font-bold text-green-700">
+                베타 서비스 운영 중
+              </h3>
+            </div>
+            <div className="grid md:grid-cols-2 gap-4 ml-4">
+              <div className="flex items-start">
+                <span className="text-green-600 mr-2">✓</span>
+                <div>
+                  <p className="font-semibold text-gray-800">Naver Maps API 연동</p>
+                  <p className="text-sm text-gray-600">실제 도보 경로 계산 (유료 구독 완료)</p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <span className="text-green-600 mr-2">✓</span>
+                <div>
+                  <p className="font-semibold text-gray-800">장소 자동완성 검색</p>
+                  <p className="text-sm text-gray-600">Naver Geocoding API 기반 실시간 검색</p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <span className="text-green-600 mr-2">✓</span>
+                <div>
+                  <p className="font-semibold text-gray-800">2025년 실제 대기질 데이터</p>
+                  <p className="text-sm text-gray-600">40개 서울 측정소 4월 데이터 적용</p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <span className="text-green-600 mr-2">✓</span>
+                <div>
+                  <p className="font-semibold text-gray-800">PostGIS 공간 분석</p>
+                  <p className="text-sm text-gray-600">실시간 녹지 비율 계산 (강남 4개 공원)</p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <span className="text-green-600 mr-2">✓</span>
+                <div>
+                  <p className="font-semibold text-gray-800">Claude AI 경로 요약</p>
+                  <p className="text-sm text-gray-600">자연어 기반 경로 설명 자동 생성</p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <span className="text-green-600 mr-2">✓</span>
+                <div>
+                  <p className="font-semibold text-gray-800">3가지 경로 비교 대시보드</p>
+                  <p className="text-sm text-gray-600">표준/맑은 공기/녹색 경로 시각화</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* V3.0 - Future Implementation */}
+          <div>
+            <div className="flex items-center mb-4">
+              <span className="px-3 py-1 bg-blue-100 text-blue-700 font-semibold rounded-full text-sm mr-3">
+                V3.0 향후 구현 예정
+              </span>
+              <h3 className="text-2xl font-bold text-blue-700">
+                차세대 기능 개발 계획
+              </h3>
+            </div>
+            <div className="grid md:grid-cols-2 gap-4 ml-4">
+              <div className="flex items-start">
+                <span className="text-blue-600 mr-2">○</span>
+                <div>
+                  <p className="font-semibold text-gray-800">A* 알고리즘 경로 탐색</p>
+                  <p className="text-sm text-gray-600">다중 가중치 기반 최적 경로 계산</p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <span className="text-blue-600 mr-2">○</span>
+                <div>
+                  <p className="font-semibold text-gray-800">서울 전역 녹지 데이터</p>
+                  <p className="text-sm text-gray-600">강남 4개 → 서울 전체 공원 확장</p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <span className="text-blue-600 mr-2">○</span>
+                <div>
+                  <p className="font-semibold text-gray-800">대기질 공간 보간</p>
+                  <p className="text-sm text-gray-600">경로 전체 구간 대기질 상세 분석</p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <span className="text-blue-600 mr-2">○</span>
+                <div>
+                  <p className="font-semibold text-gray-800">사용자 계정 시스템</p>
+                  <p className="text-sm text-gray-600">경로 저장, 이력 관리 기능</p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <span className="text-blue-600 mr-2">○</span>
+                <div>
+                  <p className="font-semibold text-gray-800">턴바이턴 내비게이션</p>
+                  <p className="text-sm text-gray-600">실시간 음성 길안내 기능</p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <span className="text-blue-600 mr-2">○</span>
+                <div>
+                  <p className="font-semibold text-gray-800">조용한 길 옵션</p>
+                  <p className="text-sm text-gray-600">소음 공해 데이터 기반 경로 제공</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Expected Impact Section */}
         <section className="bg-gradient-to-r from-green-500 to-blue-500 rounded-2xl shadow-lg p-8 mb-8 text-white">
           <h2 className="text-3xl font-bold mb-6">
