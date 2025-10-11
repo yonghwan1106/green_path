@@ -36,7 +36,7 @@ export async function GET(request: NextRequest) {
     );
 
     if (response.data.addresses && response.data.addresses.length > 0) {
-      const places = response.data.addresses.slice(0, 5).map((addr: any) => ({
+      const places = response.data.addresses.slice(0, 5).map((addr: { roadAddress?: string; jibunAddress: string; x: string; y: string }) => ({
         name: addr.roadAddress || addr.jibunAddress,
         address: addr.jibunAddress,
         location: {

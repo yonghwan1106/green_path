@@ -55,8 +55,9 @@ async function fetchNaverDirections(start: { lat: number; lng: number }, end: { 
         duration_ms: route.summary.duration,
       };
     }
-  } catch (error: any) {
-    console.error('Naver Directions API error:', error.response?.data || error.message);
+  } catch (error: unknown) {
+    const err = error as { response?: { data?: unknown }; message?: string };
+    console.error('Naver Directions API error:', err.response?.data || err.message);
   }
 
   return null;
@@ -123,7 +124,7 @@ export async function POST(request: NextRequest) {
     try {
       const aqResponse = await axios.get(`${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3003'}/api/airquality?lat=${start.lat}&lng=${start.lng}`);
       airQualityData = aqResponse.data;
-    } catch (error) {
+    } catch {
       console.warn('Air quality data unavailable, using defaults');
     }
 

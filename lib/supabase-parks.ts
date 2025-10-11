@@ -4,7 +4,7 @@ export interface Park {
   id: number;
   park_name: string;
   area_sqm: number;
-  geom: any; // PostGIS geometry
+  geom: unknown; // PostGIS geometry (GeoJSON object)
 }
 
 /**

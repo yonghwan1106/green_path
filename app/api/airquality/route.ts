@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import axios from 'axios';
-import { findNearestStation, getPM25Grade, mockSeoulStations } from '@/lib/airquality-local';
+import { findNearestStation, getPM25Grade } from '@/lib/airquality-local';
 
 export async function GET(request: NextRequest) {
   try {
